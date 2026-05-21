@@ -1,0 +1,431 @@
+{
+  "status": "ok",
+  "trace_id": "trace-41016e05b3",
+  "timestamps": {
+    "fetched_at": "2026-05-21T06:24:36.470958+00:00"
+  },
+  "before_state": {
+    "bundle_available": false
+  },
+  "after_state": {
+    "bundle_available": true,
+    "timeline_steps": 4
+  },
+  "bundle": {
+    "incident_id": "inc-dedc914867",
+    "artifact_type": "antigravity_trace_bundle",
+    "workplan": [
+      {
+        "order": 1,
+        "stage": "signals_ingested",
+        "owner_agent": "signal_intake_agent",
+        "status": "completed",
+        "timestamp": "2026-05-21T06:24:36.420280+00:00"
+      },
+      {
+        "order": 2,
+        "stage": "incident_detected",
+        "owner_agent": "detection_agent",
+        "status": "completed",
+        "timestamp": "2026-05-21T06:24:36.429410+00:00"
+      },
+      {
+        "order": 3,
+        "stage": "actions_planned",
+        "owner_agent": "antigravity_planner_agent",
+        "status": "completed",
+        "timestamp": "2026-05-21T06:24:36.459933+00:00"
+      },
+      {
+        "order": 4,
+        "stage": "actions_simulated",
+        "owner_agent": "execution_agent",
+        "status": "completed",
+        "timestamp": "2026-05-21T06:24:36.465773+00:00"
+      }
+    ],
+    "task_plan": [
+      {
+        "task_id": "inc-dedc914867-task-1",
+        "title": "signals_ingested",
+        "assignee": "signal_intake_agent",
+        "status": "done",
+        "timestamp": "2026-05-21T06:24:36.420280+00:00"
+      },
+      {
+        "task_id": "inc-dedc914867-task-2",
+        "title": "incident_detected",
+        "assignee": "detection_agent",
+        "status": "done",
+        "timestamp": "2026-05-21T06:24:36.429410+00:00"
+      },
+      {
+        "task_id": "inc-dedc914867-task-3",
+        "title": "actions_planned",
+        "assignee": "antigravity_planner_agent",
+        "status": "done",
+        "timestamp": "2026-05-21T06:24:36.459933+00:00"
+      },
+      {
+        "task_id": "inc-dedc914867-task-4",
+        "title": "actions_simulated",
+        "assignee": "execution_agent",
+        "status": "done",
+        "timestamp": "2026-05-21T06:24:36.465773+00:00"
+      }
+    ],
+    "reasoning_steps": [
+      {
+        "step": "signals_ingested",
+        "agent": "signal_intake_agent",
+        "rationale": "signal_intake_agent processed signals_ingested based on available multi-source context.",
+        "evidence": {
+          "source_count": 5,
+          "weather_source": "mock_weather",
+          "traffic_source": "mock_traffic"
+        },
+        "timestamp": "2026-05-21T06:24:36.420280+00:00"
+      },
+      {
+        "step": "incident_detected",
+        "agent": "detection_agent",
+        "rationale": "detection_agent processed incident_detected based on available multi-source context.",
+        "evidence": {
+          "incident_type": "urban_flooding",
+          "severity": "critical",
+          "confidence": 0.98,
+          "affected_area": "G-10",
+          "evidence": [
+            "keyword:flood",
+            "keyword:flash flood"
+          ]
+        },
+        "timestamp": "2026-05-21T06:24:36.429410+00:00"
+      },
+      {
+        "step": "actions_planned",
+        "agent": "antigravity_planner_agent",
+        "rationale": "antigravity_planner_agent processed actions_planned based on available multi-source context.",
+        "evidence": {
+          "plan": [
+            {
+              "priority": 1,
+              "action": "traffic_reroute",
+              "rationale": "Reduce congestion risk in G-10 for urban_flooding.",
+              "owner": "routing_agent"
+            },
+            {
+              "priority": 2,
+              "action": "emergency_dispatch",
+              "rationale": "Dispatch based on severity=critical with confidence=0.98.",
+              "owner": "dispatch_agent"
+            },
+            {
+              "priority": 3,
+              "action": "public_alert",
+              "rationale": "Notify residents and commuters with safe-route guidance.",
+              "owner": "notification_agent"
+            }
+          ]
+        },
+        "timestamp": "2026-05-21T06:24:36.459933+00:00"
+      },
+      {
+        "step": "actions_simulated",
+        "agent": "execution_agent",
+        "rationale": "execution_agent processed actions_simulated based on available multi-source context.",
+        "evidence": {
+          "execution_logs": [
+            {
+              "action": "traffic_reroute",
+              "status": "completed",
+              "area": "G-10",
+              "route_update_id": "route-914867",
+              "reduced_congestion_pct": 26,
+              "timestamp": "2026-05-21T06:24:36.465712+00:00"
+            },
+            {
+              "action": "emergency_dispatch",
+              "status": "completed",
+              "area": "G-10",
+              "ticket_id": "emg-dc914867",
+              "units_dispatched": 3,
+              "eta_minutes": 8,
+              "timestamp": "2026-05-21T06:24:36.465737+00:00"
+            },
+            {
+              "action": "public_alert",
+              "status": "completed",
+              "channel": "mobile_push",
+              "audience_area": "G-10",
+              "template": "urban_flooding_critical",
+              "estimated_reach": 5000,
+              "timestamp": "2026-05-21T06:24:36.465744+00:00"
+            }
+          ],
+          "before": {
+            "traffic_congestion_index": 0.86,
+            "dispatch_status": "pending",
+            "public_alert_status": "not_sent"
+          },
+          "after": {
+            "traffic_congestion_index": 0.77,
+            "dispatch_status": "assigned",
+            "public_alert_status": "sent",
+            "tickets_created": [
+              "emg-dc914867"
+            ]
+          }
+        },
+        "timestamp": "2026-05-21T06:24:36.465773+00:00"
+      }
+    ],
+    "decision_flow": [
+      {
+        "from": "signal_intake_agent",
+        "decision": "signals_ingested",
+        "output_summary": {
+          "source_count": 5,
+          "weather_source": "mock_weather",
+          "traffic_source": "mock_traffic"
+        },
+        "timestamp": "2026-05-21T06:24:36.420280+00:00"
+      },
+      {
+        "from": "detection_agent",
+        "decision": "incident_detected",
+        "output_summary": {
+          "incident_type": "urban_flooding",
+          "severity": "critical",
+          "confidence": 0.98,
+          "affected_area": "G-10",
+          "evidence": [
+            "keyword:flood",
+            "keyword:flash flood"
+          ]
+        },
+        "timestamp": "2026-05-21T06:24:36.429410+00:00"
+      },
+      {
+        "from": "antigravity_planner_agent",
+        "decision": "actions_planned",
+        "output_summary": {
+          "plan": [
+            {
+              "priority": 1,
+              "action": "traffic_reroute",
+              "rationale": "Reduce congestion risk in G-10 for urban_flooding.",
+              "owner": "routing_agent"
+            },
+            {
+              "priority": 2,
+              "action": "emergency_dispatch",
+              "rationale": "Dispatch based on severity=critical with confidence=0.98.",
+              "owner": "dispatch_agent"
+            },
+            {
+              "priority": 3,
+              "action": "public_alert",
+              "rationale": "Notify residents and commuters with safe-route guidance.",
+              "owner": "notification_agent"
+            }
+          ]
+        },
+        "timestamp": "2026-05-21T06:24:36.459933+00:00"
+      },
+      {
+        "from": "execution_agent",
+        "decision": "actions_simulated",
+        "output_summary": {
+          "execution_logs": [
+            {
+              "action": "traffic_reroute",
+              "status": "completed",
+              "area": "G-10",
+              "route_update_id": "route-914867",
+              "reduced_congestion_pct": 26,
+              "timestamp": "2026-05-21T06:24:36.465712+00:00"
+            },
+            {
+              "action": "emergency_dispatch",
+              "status": "completed",
+              "area": "G-10",
+              "ticket_id": "emg-dc914867",
+              "units_dispatched": 3,
+              "eta_minutes": 8,
+              "timestamp": "2026-05-21T06:24:36.465737+00:00"
+            },
+            {
+              "action": "public_alert",
+              "status": "completed",
+              "channel": "mobile_push",
+              "audience_area": "G-10",
+              "template": "urban_flooding_critical",
+              "estimated_reach": 5000,
+              "timestamp": "2026-05-21T06:24:36.465744+00:00"
+            }
+          ],
+          "before": {
+            "traffic_congestion_index": 0.86,
+            "dispatch_status": "pending",
+            "public_alert_status": "not_sent"
+          },
+          "after": {
+            "traffic_congestion_index": 0.77,
+            "dispatch_status": "assigned",
+            "public_alert_status": "sent",
+            "tickets_created": [
+              "emg-dc914867"
+            ]
+          }
+        },
+        "timestamp": "2026-05-21T06:24:36.465773+00:00"
+      }
+    ],
+    "action_execution": [
+      {
+        "action": "traffic_reroute",
+        "status": "completed",
+        "metadata": {
+          "action": "traffic_reroute",
+          "status": "completed",
+          "area": "G-10",
+          "route_update_id": "route-914867",
+          "reduced_congestion_pct": 26,
+          "timestamp": "2026-05-21T06:24:36.465712+00:00"
+        },
+        "timestamp": "2026-05-21T06:24:36.465712+00:00"
+      },
+      {
+        "action": "emergency_dispatch",
+        "status": "completed",
+        "metadata": {
+          "action": "emergency_dispatch",
+          "status": "completed",
+          "area": "G-10",
+          "ticket_id": "emg-dc914867",
+          "units_dispatched": 3,
+          "eta_minutes": 8,
+          "timestamp": "2026-05-21T06:24:36.465737+00:00"
+        },
+        "timestamp": "2026-05-21T06:24:36.465737+00:00"
+      },
+      {
+        "action": "public_alert",
+        "status": "completed",
+        "metadata": {
+          "action": "public_alert",
+          "status": "completed",
+          "channel": "mobile_push",
+          "audience_area": "G-10",
+          "template": "urban_flooding_critical",
+          "estimated_reach": 5000,
+          "timestamp": "2026-05-21T06:24:36.465744+00:00"
+        },
+        "timestamp": "2026-05-21T06:24:36.465744+00:00"
+      }
+    ],
+    "raw_timeline": [
+      {
+        "step": "signals_ingested",
+        "agent": "signal_intake_agent",
+        "details": {
+          "source_count": 5,
+          "weather_source": "mock_weather",
+          "traffic_source": "mock_traffic"
+        },
+        "timestamp": "2026-05-21T06:24:36.420280+00:00"
+      },
+      {
+        "step": "incident_detected",
+        "agent": "detection_agent",
+        "details": {
+          "incident_type": "urban_flooding",
+          "severity": "critical",
+          "confidence": 0.98,
+          "affected_area": "G-10",
+          "evidence": [
+            "keyword:flood",
+            "keyword:flash flood"
+          ]
+        },
+        "timestamp": "2026-05-21T06:24:36.429410+00:00"
+      },
+      {
+        "step": "actions_planned",
+        "agent": "antigravity_planner_agent",
+        "details": {
+          "plan": [
+            {
+              "priority": 1,
+              "action": "traffic_reroute",
+              "rationale": "Reduce congestion risk in G-10 for urban_flooding.",
+              "owner": "routing_agent"
+            },
+            {
+              "priority": 2,
+              "action": "emergency_dispatch",
+              "rationale": "Dispatch based on severity=critical with confidence=0.98.",
+              "owner": "dispatch_agent"
+            },
+            {
+              "priority": 3,
+              "action": "public_alert",
+              "rationale": "Notify residents and commuters with safe-route guidance.",
+              "owner": "notification_agent"
+            }
+          ]
+        },
+        "timestamp": "2026-05-21T06:24:36.459933+00:00"
+      },
+      {
+        "step": "actions_simulated",
+        "agent": "execution_agent",
+        "details": {
+          "execution_logs": [
+            {
+              "action": "traffic_reroute",
+              "status": "completed",
+              "area": "G-10",
+              "route_update_id": "route-914867",
+              "reduced_congestion_pct": 26,
+              "timestamp": "2026-05-21T06:24:36.465712+00:00"
+            },
+            {
+              "action": "emergency_dispatch",
+              "status": "completed",
+              "area": "G-10",
+              "ticket_id": "emg-dc914867",
+              "units_dispatched": 3,
+              "eta_minutes": 8,
+              "timestamp": "2026-05-21T06:24:36.465737+00:00"
+            },
+            {
+              "action": "public_alert",
+              "status": "completed",
+              "channel": "mobile_push",
+              "audience_area": "G-10",
+              "template": "urban_flooding_critical",
+              "estimated_reach": 5000,
+              "timestamp": "2026-05-21T06:24:36.465744+00:00"
+            }
+          ],
+          "before": {
+            "traffic_congestion_index": 0.86,
+            "dispatch_status": "pending",
+            "public_alert_status": "not_sent"
+          },
+          "after": {
+            "traffic_congestion_index": 0.77,
+            "dispatch_status": "assigned",
+            "public_alert_status": "sent",
+            "tickets_created": [
+              "emg-dc914867"
+            ]
+          }
+        },
+        "timestamp": "2026-05-21T06:24:36.465773+00:00"
+      }
+    ]
+  }
+}
