@@ -31,6 +31,25 @@ def health() -> dict[str, str]:
     return {"status": "ok"}
 
 
+@app.get("/")
+def project_overview() -> dict[str, object]:
+    return {
+        "project": "CIRO - Crisis Intelligence & Response Orchestrator",
+        "status": "live",
+        "challenge": "Google Antigravity Hackathon - Crisis Intelligence & Response Orchestrator",
+        "docs": "/docs",
+        "health": "/health",
+        "demo_flow": [
+            "POST /v1/signals/ingest",
+            "POST /v1/incidents/detect",
+            "POST /v1/actions/plan",
+            "POST /v1/actions/simulate",
+            "GET /v1/incidents/{incident_id}/timeline",
+            "GET /v1/incidents/{incident_id}/antigravity/logs",
+        ],
+    }
+
+
 @app.post("/v1/signals/ingest", response_model=NormalizedSignalBundle)
 def ingest_signals(payload: SignalInput) -> NormalizedSignalBundle:
     incident_id, trace_id = make_ids(payload.incident_id)
