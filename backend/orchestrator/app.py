@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from fastapi import FastAPI, HTTPException
+from fastapi.responses import HTMLResponse
 
 from backend.orchestrator.engine import AntigravityOrchestrator
 from backend.orchestrator.models import (
@@ -31,23 +32,104 @@ def health() -> dict[str, str]:
     return {"status": "ok"}
 
 
-@app.get("/")
-def project_overview() -> dict[str, object]:
-    return {
-        "project": "CIRO - Crisis Intelligence & Response Orchestrator",
-        "status": "live",
-        "challenge": "Google Antigravity Hackathon - Crisis Intelligence & Response Orchestrator",
-        "docs": "/docs",
-        "health": "/health",
-        "demo_flow": [
-            "POST /v1/signals/ingest",
-            "POST /v1/incidents/detect",
-            "POST /v1/actions/plan",
-            "POST /v1/actions/simulate",
-            "GET /v1/incidents/{incident_id}/timeline",
-            "GET /v1/incidents/{incident_id}/antigravity/logs",
-        ],
+@app.get("/", response_class=HTMLResponse)
+def project_overview() -> str:
+    return """
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CIRO Operator Console</title>
+  <style>
+    :root { color-scheme: light; font-family: Inter, Arial, sans-serif; }
+    body { margin: 0; background: #f6f7f9; color: #172026; }
+    header { background: #12343b; color: white; padding: 28px 24px; }
+    main { max-width: 1080px; margin: 0 auto; padding: 24px; }
+    h1 { margin: 0 0 8px; font-size: 30px; }
+    h2 { margin: 0 0 12px; font-size: 18px; }
+    p { line-height: 1.5; }
+    .grid { display: grid; grid-template-columns: minmax(280px, 380px) 1fr; gap: 16px; }
+    .panel { background: white; border: 1px solid #d9e0e4; border-radius: 8px; padding: 16px; }
+    label { display: block; font-size: 13px; font-weight: 700; margin: 12px 0 6px; }
+    input, textarea { width: 100%; box-sizing: border-box; border: 1px solid #c7d0d5; border-radius: 6px; padding: 10px; font: inherit; }
+    textarea { min-height: 96px; resize: vertical; }
+    button { width: 100%; margin-top: 14px; padding: 12px; border: 0; border-radius: 6px; background: #0f6b5f; color: white; font-weight: 800; cursor: pointer; }
+    button:disabled { opacity: .65; cursor: wait; }
+    pre { white-space: pre-wrap; overflow-wrap: anywhere; background: #111b1f; color: #e9fbf8; padding: 12px; border-radius: 6px; min-height: 80px; }
+    .cards { display: grid; gap: 12px; }
+    .tag { display: inline-block; background: #e6f4f1; color: #0f6b5f; border-radius: 999px; padding: 4px 10px; font-size: 12px; font-weight: 800; }
+    .links a { color: white; margin-right: 16px; }
+    @media (max-width: 820px) { .grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>CIRO - Crisis Intelligence & Response Orchestrator</h1>
+    <p>Multi-source crisis detection, coordinated response planning, action simulation, and Antigravity-style trace logs.</p>
+    <div class="links"><a href="/docs">API Docs</a><a href="/health">Health</a></div>
+  </header>
+  <main>
+    <div class="grid">
+      <section class="panel">
+        <span class="tag">Live Demo</span>
+        <h2>Incident Intake</h2>
+        <label for="area">Affected area</label>
+        <input id="area" value="G-10" />
+        <label for="report">Primary report</label>
+        <textarea id="report">Flash flood in G-10, vehicles are stranded for 30 minutes.</textarea>
+        <label for="posts">Social posts, one per line</label>
+        <textarea id="posts">Heavy rainfall alert in G-10
+Traffic congestion is spiking near the main boulevard</textarea>
+        <button id="run" onclick="runCiro()">Run CIRO Orchestration</button>
+      </section>
+      <section class="cards">
+        <div class="panel"><h2>Detected Situation</h2><pre id="detection">Waiting for run...</pre></div>
+        <div class="panel"><h2>Recommended Actions</h2><pre id="plan">Waiting for run...</pre></div>
+        <div class="panel"><h2>Simulation Outcome</h2><pre id="simulation">Waiting for run...</pre></div>
+        <div class="panel"><h2>Antigravity Trace</h2><pre id="trace">Waiting for run...</pre></div>
+      </section>
+    </div>
+  </main>
+  <script>
+    async function postJson(path, payload) {
+      const res = await fetch(path, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      });
+      if (!res.ok) throw new Error(await res.text());
+      return res.json();
     }
+    async function runCiro() {
+      const button = document.getElementById("run");
+      button.disabled = true;
+      button.textContent = "Running...";
+      try {
+        const area = document.getElementById("area").value;
+        const user_report = document.getElementById("report").value;
+        const social_posts = document.getElementById("posts").value.split("\\n").map(x => x.trim()).filter(Boolean);
+        const ingest = await postJson("/v1/signals/ingest", { area, user_report, social_posts, use_mock_data: true });
+        const incident_id = ingest.incident_id;
+        const detection = await postJson("/v1/incidents/detect", { incident_id });
+        const plan = await postJson("/v1/actions/plan", { incident_id });
+        const simulation = await postJson("/v1/actions/simulate", { incident_id });
+        const trace = await fetch(`/v1/incidents/${incident_id}/antigravity/logs`).then(r => r.json());
+        document.getElementById("detection").textContent = JSON.stringify(detection, null, 2);
+        document.getElementById("plan").textContent = JSON.stringify(plan.plan, null, 2);
+        document.getElementById("simulation").textContent = JSON.stringify(simulation.after_state, null, 2);
+        document.getElementById("trace").textContent = JSON.stringify(trace.bundle.workplan, null, 2);
+      } catch (err) {
+        document.getElementById("trace").textContent = String(err);
+      } finally {
+        button.disabled = false;
+        button.textContent = "Run CIRO Orchestration";
+      }
+    }
+  </script>
+</body>
+</html>
+"""
 
 
 @app.post("/v1/signals/ingest", response_model=NormalizedSignalBundle)
