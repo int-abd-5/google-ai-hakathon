@@ -19,6 +19,5 @@ local.properties
 Thumbs.db
 
 # Legacy source clones used during migration
-CrisisConnect/
-CrisisNLP/
-
+/CrisisConnect/
+/CrisisNLP/
